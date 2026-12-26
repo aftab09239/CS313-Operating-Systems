@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CS313 Operating System Process Scheduling Simulator">
+  <title>OS Process Scheduling Simulator | CS313</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-content">
+      <p class="eyebrow">CS313 · OPERATING SYSTEM CONCEPTS</p>
+      <h1>OS Process Scheduling Simulator</h1>
+      <p>CPU Scheduling, Performance Metrics and Shared-File Simulation</p>
+      <div class="student-info">
+        Student: <strong>Aftab Ahmad</strong>
+        <span>Assignment 1</span>
+        <span>Fall 2026</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <div class="section-heading">
+        <span class="step-number">01</span>
+        <div>
+          <h2>Process Management</h2>
+          <p>Enter process information, CPU requirements and shared-file operations.</p>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table id="inputTable">
+          <thead>
+            <tr>
+              <th>Process ID</th>
+              <th>Arrival</th>
+              <th>Burst</th>
+              <th>Priority</th>
+              <th>File</th>
+              <th>Operation</th>
+              <th>Second File</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="processTable">
+            <tr>
+              <td><input class="process-id" aria-label="P1 process ID" value="P1"></td>
+              <td><input class="arrival-time" aria-label="P1 arrival time" type="number" min="0" step="1" value="0"></td>
+              <td><input class="burst-time" aria-label="P1 burst time" type="number" min="1" step="1" value="5"></td>
+              <td><input class="priority-value" aria-label="P1 priority" type="number" step="1" value="3"></td>
+              <td><input class="file-name" aria-label="P1 file name" value="FileA" placeholder="e.g. FileA"></td>
+              <td>
+                <select class="file-operation" aria-label="P1 file operation">
+                  <option value="none">None</option>
+                  <option value="read">Read</option>
+                  <option value="write">Write</option>
+                </select>
+              </td>
+              <td><input class="second-file" aria-label="P1 second file" placeholder="Optional"></td>
+              <td><button type="button" class="remove-process secondary" aria-label="Remove P1">Remove</button></td>
+            </tr>
+            <tr>
+              <td><input class="process-id" aria-label="P2 process ID" value="P2"></td>
+              <td><input class="arrival-time" aria-label="P2 arrival time" type="number" min="0" step="1" value="1"></td>
+              <td><input class="burst-time" aria-label="P2 burst time" type="number" min="1" step="1" value="3"></td>
+              <td><input class="priority-value" aria-label="P2 priority" type="number" step="1" value="1"></td>
+              <td><input class="file-name" aria-label="P2 file name" value="FileA" placeholder="e.g. FileA"></td>
+              <td>
+                <select class="file-operation" aria-label="P2 file operation">
+                  <option value="none">None</option>
+                  <option value="read">Read</option>
+                  <option value="write" selected>Write</option>
+                </select>
+              </td>
+              <td><input class="second-file" aria-label="P2 second file" placeholder="Optional"></td>
+              <td><button type="button" class="remove-process secondary" aria-label="Remove P2">Remove</button></td>
+            </tr>
+            <tr>
+              <td><input class="process-id" aria-label="P3 process ID" value="P3"></td>
+              <td><input class="arrival-time" aria-label="P3 arrival time" type="number" min="0" step="1" value="2"></td>
+              <td><input class="burst-time" aria-label="P3 burst time" type="number" min="1" step="1" value="8"></td>
+              <td><input class="priority-value" aria-label="P3 priority" type="number" step="1" value="4"></td>
+              <td><input class="file-name" aria-label="P3 file name" value="FileB" placeholder="e.g. FileB"></td>
+              <td>
+                <select class="file-operation" aria-label="P3 file operation">
+                  <option value="none">None</option>
+                  <option value="read" selected>Read</option>
+                  <option value="write">Write</option>
+                </select>
+              </td>
+              <td><input class="second-file" aria-label="P3 second file" placeholder="Optional"></td>
+              <td><button type="button" class="remove-process secondary" aria-label="Remove P3">Remove</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="button-row">
+        <button type="button" id="addProcessBtn" class="secondary">+ Add Process</button>
+        <button type="button" id="sampleBtn" class="secondary">Load Sample Data</button>
+        <button type="button" id="clearBtn" class="danger">Clear All</button>
+      </div>
+
+      <p class="hint">
+        Arrival time must be zero or greater. Burst time must be greater than zero.
+        Lower priority numbers mean higher priority.
+      </p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <span class="step-number">02</span>
+        <div>
+          <h2>Scheduling Configuration</h2>
+          <p>Choose an algorithm and configure its settings.</p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="algorithm">CPU Scheduling Algorithm</label>
+          <select id="algorithm">
+            <option value="fcfs">FCFS — First-Come, First-Served</option>
+            <option value="sjn">SJN — Shortest Job Next</option>
+            <option value="rr">Round Robin</option>
+            <option value="priority">Priority Scheduling</option>
+          </select>
+        </div>
+
+        <div class="form-field" id="quantumField">
+          <label for="quantum">Round Robin Time Quantum</label>
+          <input id="quantum" type="number" min="1" step="1" value="2">
+        </div>
+
+        <div class="form-field" id="priorityModeField">
+          <label for="priorityMode">Priority Scheduling Mode</label>
+          <select id="priorityMode">
+            <option value="nonpreemptive">Non-preemptive</option>
+            <option value="preemptive">Preemptive</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="button-row">
+        <button type="button" id="runBtn">Run Simulation</button>
+        <button type="button" id="compareBtn" class="secondary">Compare All Algorithms</button>
+      </div>
+
+      <p id="message" class="status-message" role="status" aria-live="polite">
+        Ready. Select an algorithm and run the simulation.
+      </p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <span class="step-number">03</span>
+        <div>
+          <h2>CPU Execution Timeline</h2>
+          <p>The Gantt chart will show process execution, preemption and idle time.</p>
+        </div>
+      </div>
+
+      <div id="ganttChart" class="gantt-chart">
+        <p class="empty-state">Run a simulation to display the Gantt chart.</p>
+      </div>
+      <div id="ganttScale" class="gantt-scale"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <span class="step-number">04</span>
+        <div>
+          <h2>Process Results</h2>
+          <p>Completion time, turnaround time, waiting time and response time.</p>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Process</th>
+              <th>Arrival</th>
+              <th>Burst</th>
+              <th>First Start</th>
+              <th>Completion</th>
+              <th>Turnaround</th>
+              <th>Waiting</th>
+              <th>Response</th>
+            </tr>
+          </thead>
+          <tbody id="resultsTable">
+            <tr><td colspan="8" class="empty-state">No results yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="metricCards" class="metric-grid">
+        <article class="metric-card">
+          <span>Average Waiting Time</span>
+          <strong id="avgWaiting">—</strong>
+        </article>
+        <article class="metric-card">
+          <span>Average Turnaround Time</span>
+          <strong id="avgTurnaround">—</strong>
+        </article>
+        <article class="metric-card">
+          <span>Average Response Time</span>
+          <strong id="avgResponse">—</strong>
+        </article>
+        <article class="metric-card">
+          <span>Throughput</span>
+          <strong id="throughput">—</strong>
+          <small>Processes per time unit</small>
+        </article>
+      </div>
+
+      <p id="summary" class="summary-text">Run a simulation to calculate performance metrics.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <span class="step-number">05</span>
+        <div>
+          <h2>Algorithm Comparison</h2>
+          <p>Compare supported algorithms using the same process input.</p>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Algorithm</th>
+              <th>Average Waiting</th>
+              <th>Average Turnaround</th>
+              <th>Average Response</th>
+              <th>Throughput</th>
+            </tr>
+          </thead>
+          <tbody id="comparisonTable">
+            <tr><td colspan="5" class="empty-state">Click Compare All Algorithms to see results.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <span class="step-number">06</span>
+        <div>
+          <h2>Shared-File Conflict Demonstration</h2>
+          <p>Explore potential read/write conflicts and circular waits between processes.</p>
+        </div>
+      </div>
+
+      <div class="notice">
+        <strong>Educational simulation:</strong>
+        This section models possible file conflicts and circular waits. It is not a
+        real file system or a complete operating-system deadlock detector.
+      </div>
+
+      <button type="button" id="analyzeFilesBtn" class="secondary">
+        Analyze Shared Files
+      </button>
+
+      <div id="fileResults" class="file-results" aria-live="polite">
+        <p class="empty-state">Enter file operations and analyze them to see potential conflicts.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <span class="step-number">07</span>
+        <div>
+          <h2>Scheduling Concepts</h2>
+          <p>Key formulas used by the simulator.</p>
+        </div>
+      </div>
+
+      <div class="formula-grid">
+        <div class="formula-item">
+          <strong>Turnaround Time</strong>
+          <code>TAT = CT − AT</code>
+        </div>
+        <div class="formula-item">
+          <strong>Waiting Time</strong>
+          <code>WT = TAT − BT</code>
+        </div>
+        <div class="formula-item">
+          <strong>Response Time</strong>
+          <code>RT = First Start − AT</code>
+        </div>
+        <div class="formula-item">
+          <strong>Throughput</strong>
+          <code>Completed Processes ÷ Total Time</code>
+        </div>
+      </div>
+
+      <p class="hint">
+        FCFS and SJN are non-preemptive. Round Robin is preemptive.
+        Priority Scheduling supports both modes. The simulator uses lower numerical
+        values to represent higher priority.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>CS313 — Operating System Concepts · Assignment 1</p>
+    <p>Abasyn University, Islamabad Campus · Fall 2026</p>
+    <p>Student: Aftab Ahmad</p>
+  </footer>
+
+  <script src="scheduler.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

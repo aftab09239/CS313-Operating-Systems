@@ -1,0 +1,374 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f6fb">
+    <title>CS313 | OS Simulation Tool</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div>
+            <h1>OS Simulation Tool</h1>
+            <p>CS313 · Assignment 02 · Fall 2026</p>
+        </div>
+        <span class="status">SYSTEM READY</span>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <p class="eyebrow">OPERATING SYSTEM CONCEPTS</p>
+            <h2>Process Synchronization & Deadlock</h2>
+            <p>
+                Explore how operating systems coordinate processes,
+                protect shared resources and handle deadlocks.
+            </p>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <span>Total Processes</span>
+                <strong id="totalProcesses">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>Active Resources</span>
+                <strong id="activeResources">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>Waiting Processes</span>
+                <strong id="waitingProcesses">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>Deadlock Status</span>
+                <strong id="deadlockStatus">Safe</strong>
+            </div>
+        </section>
+
+        <nav class="tabs">
+            <button class="tab active" data-target="synchronization">
+                Synchronization
+            </button>
+
+            <button class="tab" data-target="deadlock">
+                Deadlock Detection
+            </button>
+
+            <button class="tab" data-target="banker">
+                Banker's Algorithm
+            </button>
+        </nav>
+
+        <!-- MODULE 1: PROCESS SYNCHRONIZATION -->
+
+        <section id="synchronization" class="panel active">
+
+            <h2>Process Synchronization</h2>
+            <p>
+                Manage shared resources using Mutex, Semaphores
+                and Critical Sections.
+            </p>
+
+            <div class="card">
+                <h3>Process Manager</h3>
+
+                <div class="form-row">
+                    <input
+                        id="processName"
+                        type="text"
+                        placeholder="Process name (e.g. P1)"
+                    >
+
+                    <button id="addProcess">
+                        + Add Process
+                    </button>
+                </div>
+
+                <div id="processList" class="process-list">
+                    <p class="empty">No processes added yet.</p>
+                </div>
+            </div>
+
+            <div class="grid">
+
+                <div class="card">
+                    <h3>Mutex Lock</h3>
+                    <p>
+                        Allow only one process to access the
+                        critical section at a time.
+                    </p>
+
+                    <select id="mutexProcess">
+                        <option value="">Select Process</option>
+                    </select>
+
+                    <button id="acquireMutex">
+                        Acquire Mutex
+                    </button>
+
+                    <button id="releaseMutex" class="secondary">
+                        Release Mutex
+                    </button>
+
+                    <p id="mutexStatus">Mutex: Unlocked</p>
+                </div>
+
+                <div class="card">
+                    <h3>Semaphore</h3>
+                    <p>
+                        Configure the number of permits available
+                        for shared resource access.
+                    </p>
+
+                    <input
+                        id="semaphoreValue"
+                        type="number"
+                        min="1"
+                        value="1"
+                    >
+
+                    <button id="setSemaphore">
+                        Set Semaphore
+                    </button>
+
+                    <p id="semaphoreStatus">
+                        Available permits: 1
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- NEW SEMAPHORE OPERATIONS -->
+
+            <div class="card">
+                <h3>Semaphore Operations</h3>
+
+                <p>
+                    Control access to a shared resource using
+                    semaphore permits.
+                </p>
+
+                <div class="form-row">
+                    <label for="semaphoreProcess">
+                        Select Process
+                    </label>
+
+                    <select id="semaphoreProcess">
+                        <option value="">Select Process</option>
+                    </select>
+
+                    <label for="semaphoreCapacity">
+                        Semaphore Capacity
+                    </label>
+
+                    <input
+                        type="number"
+                        id="semaphoreCapacity"
+                        min="1"
+                        value="1"
+                    >
+                </div>
+
+                <div class="button-row">
+                    <button id="semaphoreWaitButton">
+                        Wait (P)
+                    </button>
+
+                    <button id="semaphoreSignalButton">
+                        Signal (V)
+                    </button>
+                </div>
+
+                <p>
+                    Available Permits:
+                    <strong id="semaphoreAvailable">1</strong>
+                </p>
+
+                <div id="semaphoreLog" class="log"></div>
+            </div>
+
+            <div class="card">
+                <h3>Critical Section Log</h3>
+                <div id="syncLog" class="log">
+                    System initialized.
+                </div>
+            </div>
+
+        </section>
+
+        <!-- MODULE 2: DEADLOCK MANAGEMENT -->
+
+        <section id="deadlock" class="panel">
+
+            <h2>Deadlock Management</h2>
+
+            <p>
+                Create shared resources, allocate them to processes
+                and detect circular waiting.
+            </p>
+
+            <div class="card">
+                <h3>Create Shared Resource</h3>
+
+                <div class="form-row">
+                    <input
+                        id="resourceName"
+                        type="text"
+                        placeholder="Resource name (e.g. R1)"
+                    >
+
+                    <button id="addResource">
+                        + Add Resource
+                    </button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Resource Allocation</h3>
+
+                <div class="form-row">
+                    <select id="allocationProcess">
+                        <option value="">Select Process</option>
+                    </select>
+
+                    <select id="allocationResource">
+                        <option value="">Select Resource</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <button id="allocateResource">
+                        Allocate Resource
+                    </button>
+
+                    <button id="requestResource" class="secondary">
+                        Request Resource
+                    </button>
+
+                    <button id="releaseResource" class="secondary">
+                        Release Resource
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid">
+
+                <div class="card">
+                    <h3>Processes</h3>
+
+                    <div
+                        id="deadlockProcessList"
+                        class="process-list"
+                    ></div>
+                </div>
+
+                <div class="card">
+                    <h3>Shared Resources</h3>
+
+                    <div
+                        id="resourceList"
+                        class="process-list"
+                    ></div>
+                </div>
+
+            </div>
+
+            <div class="card">
+                <h3>Deadlock Detection</h3>
+
+                <p>
+                    Check whether processes are waiting
+                    in a circular chain.
+                </p>
+
+                <button id="detectDeadlock">
+                    Detect Deadlock
+                </button>
+
+                <div id="deadlockResult" class="result">
+                    No deadlock detected yet.
+                </div>
+
+                <div id="deadlockLog" class="log"></div>
+            </div>
+
+        </section>
+
+        <!-- MODULE 3: BANKER'S ALGORITHM -->
+
+        <section id="banker" class="panel">
+
+            <h2>Banker's Algorithm</h2>
+
+            <p>
+                Check whether the system is in a safe state
+                before allocating resources.
+            </p>
+
+            <div class="card">
+                <h3>Safety Algorithm</h3>
+
+                <p>
+                    Banker's Algorithm checks resource allocation
+                    requests to prevent the system from entering
+                    an unsafe state.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Resource Allocation Matrices</h3>
+
+                <p>
+                    Allocation: Resources currently assigned
+                    to each process.
+                </p>
+
+                <p>
+                    Maximum: Maximum resources each process may need.
+                </p>
+
+                <p>
+                    Available: Resources currently available in the system.
+                </p>
+
+                <div id="bankerInputArea">
+                    <p class="empty">
+                        Resource matrix inputs will appear here.
+                    </p>
+                </div>
+
+                <button id="runBanker">
+                    Run Safety Algorithm
+                </button>
+
+                <div id="bankerResult" class="result">
+                    Waiting for input.
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        CS313 · Operating System Concepts · Fall 2026
+        <br>
+        Abasyn University Islamabad
+    </footer>
+
+    <!-- JAVASCRIPT MODULES -->
+
+    <script src="synchronization.js"></script>
+    <script src="deadlock.js"></script>
+    <script src="banker.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
