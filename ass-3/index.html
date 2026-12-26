@@ -1,0 +1,443 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Operating System Memory Management Simulation Tool - CS313 Assignment 3">
+    <title>Memory Management Simulator | CS313</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">OS</div>
+            <div>
+                <h2>OS Simulator</h2>
+                <span>CS313 PROJECT</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <p class="sidebar-heading">MAIN MENU</p>
+
+            <a href="#dashboard" class="nav-link active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#allocation" class="nav-link">
+                <span>▤</span> Memory Allocation
+            </a>
+
+            <a href="#paging" class="nav-link">
+                <span>▥</span> Paging
+            </a>
+
+            <a href="#segmentation" class="nav-link">
+                <span>▧</span> Segmentation
+            </a>
+
+            <a href="#replacement" class="nav-link">
+                <span>◫</span> Page Replacement
+            </a>
+
+            <a href="#results" class="nav-link">
+                <span>▣</span> Simulation Results
+            </a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-user">
+                <div class="user-avatar">AA</div>
+                <div>
+                    <strong>Aftab ahmad</strong>
+                    <span>Student</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Top Header -->
+        <header class="topbar">
+            <div>
+                <h2>Memory Management</h2>
+                <p>Operating System Concepts / Assignment 03</p>
+            </div>
+
+            <div class="topbar-right">
+                <span class="system-status">
+                    <span class="status-dot"></span>
+                    System Ready
+                </span>
+                <div class="topbar-avatar">AA</div>
+            </div>
+        </header>
+
+
+        <!-- Dashboard -->
+        <div class="content-wrapper">
+
+            <section id="dashboard" class="welcome-section">
+                <div>
+                    <p class="eyebrow">OPERATING SYSTEM SIMULATION</p>
+                    <h1>Memory Management Dashboard</h1>
+                    <p class="welcome-description">
+                        Manage memory allocation, simulate paging and segmentation,
+                        and analyze page replacement algorithms.
+                    </p>
+                </div>
+
+                <div class="welcome-icon">▦</div>
+            </section>
+
+
+            <!-- Statistics -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Memory</span>
+                        <div class="stat-icon blue">▤</div>
+                    </div>
+                    <h2 id="totalMemory">1024 KB</h2>
+                    <p>Available system memory</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Allocated Memory</span>
+                        <div class="stat-icon purple">▥</div>
+                    </div>
+                    <h2 id="allocatedMemory">0 KB</h2>
+                    <p>Memory currently in use</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Free Memory</span>
+                        <div class="stat-icon green">▧</div>
+                    </div>
+                    <h2 id="freeMemory">1024 KB</h2>
+                    <p>Remaining free memory</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Page Faults</span>
+                        <div class="stat-icon orange">◫</div>
+                    </div>
+                    <h2 id="pageFaults">0</h2>
+                    <p>Total page faults detected</p>
+                </div>
+
+            </section>
+
+
+            <!-- Memory Allocation -->
+            <section id="allocation" class="panel">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-number">01</span>
+                        <h2>Memory Allocation</h2>
+                        <p>Allocate and release memory using different algorithms.</p>
+                    </div>
+                    <span class="section-tag">MEMORY MANAGEMENT</span>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="processId">Process ID</label>
+                        <input
+                            type="text"
+                            id="processId"
+                            placeholder="Example: P1"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="memorySize">Memory Size (KB)</label>
+                        <input
+                            type="number"
+                            id="memorySize"
+                            placeholder="Example: 100"
+                            min="1"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="allocationAlgorithm">Allocation Algorithm</label>
+                        <select id="allocationAlgorithm">
+                            <option value="first">First Fit</option>
+                            <option value="best">Best Fit</option>
+                            <option value="worst">Worst Fit</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-primary" onclick="allocateMemory()">
+                        + Allocate Memory
+                    </button>
+
+                    <button class="btn btn-secondary" onclick="releaseMemory()">
+                        Release Process
+                    </button>
+
+                    <button class="btn btn-danger" onclick="resetMemory()">
+                        Reset Memory
+                    </button>
+                </div>
+
+                <div id="allocationMessage" class="message"></div>
+
+                <div class="subsection">
+                    <h3>Memory Block Visualization</h3>
+                    <p class="subsection-description">
+                        Visual representation of allocated and free memory blocks.
+                    </p>
+
+                    <div id="memoryBlocks" class="memory-blocks">
+                        <div class="empty-state">
+                            Memory blocks will appear here.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3>Process Allocation Table</h3>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Process ID</th>
+                                    <th>Memory Size</th>
+                                    <th>Memory Block</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="processTable">
+                                <tr>
+                                    <td colspan="4" class="empty-table">
+                                        No processes allocated yet.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- Paging -->
+            <section id="paging" class="panel">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-number">02</span>
+                        <h2>Paging Simulation</h2>
+                        <p>Translate logical addresses into page numbers and offsets.</p>
+                    </div>
+                    <span class="section-tag">PAGING</span>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="logicalAddress">Logical Address</label>
+                        <input
+                            type="number"
+                            id="logicalAddress"
+                            placeholder="Example: 250"
+                            min="0"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pageSize">Page Size (KB)</label>
+                        <input
+                            type="number"
+                            id="pageSize"
+                            value="4"
+                            min="1"
+                        >
+                    </div>
+
+                </div>
+
+                <button class="btn btn-primary" onclick="translateAddress()">
+                    Translate Address
+                </button>
+
+                <div id="pagingResult" class="result-box">
+                    Paging results will appear here.
+                </div>
+
+            </section>
+
+
+            <!-- Segmentation -->
+            <section id="segmentation" class="panel">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-number">03</span>
+                        <h2>Segmentation Simulation</h2>
+                        <p>Translate segment numbers and offsets into physical addresses.</p>
+                    </div>
+                    <span class="section-tag">SEGMENTATION</span>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="segmentNumber">Segment Number</label>
+                        <input
+                            type="number"
+                            id="segmentNumber"
+                            placeholder="Example: 1"
+                            min="0"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="segmentOffset">Offset</label>
+                        <input
+                            type="number"
+                            id="segmentOffset"
+                            placeholder="Example: 100"
+                            min="0"
+                        >
+                    </div>
+
+                </div>
+
+                <button class="btn btn-primary" onclick="translateSegment()">
+                    Translate Segment
+                </button>
+
+                <div id="segmentResult" class="result-box">
+                    Segmentation results will appear here.
+                </div>
+
+            </section>
+
+
+            <!-- Page Replacement -->
+            <section id="replacement" class="panel">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-number">04</span>
+                        <h2>Page Replacement Algorithms</h2>
+                        <p>Compare FIFO, LRU and Optimal page replacement techniques.</p>
+                    </div>
+                    <span class="section-tag">VIRTUAL MEMORY</span>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="referenceString">Reference String</label>
+                        <input
+                            type="text"
+                            id="referenceString"
+                            placeholder="Example: 7,0,1,2,0,3,0,4"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="frameCount">Number of Frames</label>
+                        <input
+                            type="number"
+                            id="frameCount"
+                            value="3"
+                            min="1"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="replacementAlgorithm">Algorithm</label>
+                        <select id="replacementAlgorithm">
+                            <option value="FIFO">FIFO</option>
+                            <option value="LRU">LRU</option>
+                            <option value="OPT">Optimal (OPT)</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button class="btn btn-primary" onclick="runPageReplacement()">
+                    Run Simulation
+                </button>
+
+                <div id="replacementResult" class="result-box">
+                    Page replacement results will appear here.
+                </div>
+
+            </section>
+
+
+            <!-- Simulation Results -->
+            <section id="results" class="panel">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-number">05</span>
+                        <h2>Simulation Results</h2>
+                        <p>View the output and results of your simulations.</p>
+                    </div>
+                    <span class="section-tag">OUTPUT</span>
+                </div>
+
+                <div id="simulationOutput" class="simulation-output">
+                    <div class="output-icon">▣</div>
+                    <h3>Waiting for Simulation</h3>
+                    <p>
+                        Run any memory management algorithm to display
+                        its results here.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- Footer -->
+            <footer class="footer">
+                <div>
+                    <strong>OS Memory Management Simulator</strong>
+                    <p>CS313 - Operating System Concepts</p>
+                </div>
+
+                <div class="footer-right">
+                    <p>Assignment No. 3</p>
+                    <p>Developed by Aftab Ahmad</p>
+                </div>
+            </footer>
+
+        </div>
+    </main>
+
+
+    <!-- JavaScript Files -->
+    <script src="memory.js"></script>
+    <script src="paging.js"></script>
+    <script src="pageReplacement.js"></script>
+    <script src="script.js"></script>
+    <script src="tests.js"></script>
+
+</body>
+</html>
