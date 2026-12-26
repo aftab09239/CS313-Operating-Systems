@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OS Simulator | File System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-icon">OS</div><div><strong>OS SIMULATOR</strong><small>Operating System Lab</small></div></div>
+      <div class="side-label">FILE SYSTEM</div>
+      <button class="nav active" data-view="dashboard"><span>▦</span> Overview</button>
+      <button class="nav" data-view="files"><span>▤</span> File Manager</button>
+      <button class="nav" data-view="disk"><span>▥</span> Disk Allocation</button>
+      <button class="nav" data-view="access"><span>⇄</span> Process Access</button>
+      <div class="sidebar-bottom"><div class="online-dot"></div><span>Simulation ready</span><small>CS313 · Assignment 4</small></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">CS313 / ASSIGNMENT 04</div><h1 id="pageTitle">File System Overview</h1></div>
+        <div class="top-actions"><span class="status"><i></i> SYSTEM ONLINE</span><div class="avatar">AA</div></div>
+      </header>
+
+      <section class="view active-view" id="dashboard">
+        <div class="welcome"><div><p class="eyebrow light">FILE SYSTEM SIMULATION</p><h2>Manage files. Explore allocation.</h2><p>Create, modify and access files while observing how the operating system stores data on disk.</p></div><div class="hero-symbol">▤</div></div>
+        <div class="stats">
+          <article class="stat-card"><div class="stat-icon purple">▤</div><span>Total Files</span><strong id="statFiles">0</strong><small>Files in directory</small></article>
+          <article class="stat-card"><div class="stat-icon blue">▥</div><span>Disk Used</span><strong id="statUsed">0 KB</strong><small id="statFree">1000 KB available</small></article>
+          <article class="stat-card"><div class="stat-icon green">▦</div><span>Free Blocks</span><strong id="statBlocks">50</strong><small>Out of 50 disk blocks</small></article>
+          <article class="stat-card"><div class="stat-icon orange">◷</div><span>Access Events</span><strong id="statEvents">0</strong><small>Read and write operations</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel"><div class="panel-head"><div><h3>Disk Space Utilization</h3><p>Current disk usage across all blocks</p></div><span class="tag">LIVE</span></div><div class="usage-wrap"><div class="donut" id="usageDonut"><div><strong id="usagePercent">0%</strong><small>USED</small></div></div><div class="legend"><p><i class="dot used"></i> Used space <b id="legendUsed">0 KB</b></p><p><i class="dot free"></i> Free space <b id="legendFree">1000 KB</b></p><p><i class="dot frag"></i> Fragmented blocks <b id="legendFrag">0</b></p></div></div></article>
+          <article class="panel"><div class="panel-head"><div><h3>Quick Actions</h3><p>Common file system operations</p></div></div><div class="quick-actions"><button class="quick" data-go="files"><b>＋</b><span><strong>Create a file</strong><small>Add a new file to disk</small></span><em>→</em></button><button class="quick" data-go="disk"><b>▥</b><span><strong>Explore allocation</strong><small>Compare allocation methods</small></span><em>→</em></button><button class="quick" data-go="access"><b>⇄</b><span><strong>Manage process access</strong><small>Simulate shared file access</small></span><em>→</em></button></div></article>
+        </div>
+        <article class="panel"><div class="panel-head"><div><h3>Recent Activity</h3><p>Latest operations performed in this session</p></div><button class="text-btn" id="clearLog">Clear history</button></div><div id="activityList" class="activity-list"><div class="empty">No activity yet. Create a file to get started.</div></div></article>
+      </section>
+
+      <section class="view" id="files">
+        <div class="section-intro"><div><h2>File Manager</h2><p>Create, read, write and delete files in the simulated directory.</p></div><button class="primary" id="newFileBtn">＋ New File</button></div>
+        <div class="file-layout">
+          <article class="panel"><div class="panel-head"><div><h3>Root Directory</h3><p id="fileCountLabel">0 items</p></div><input id="fileSearch" class="search" placeholder="Search files..." /></div><div class="table-wrap"><table><thead><tr><th>FILE NAME</th><th>SIZE</th><th>ALLOCATION</th><th>LAST MODIFIED</th><th>ACTIONS</th></tr></thead><tbody id="fileTable"><tr><td colspan="5" class="empty">No files yet. Create your first file.</td></tr></tbody></table></div></article>
+          <article class="panel editor-panel"><div class="panel-head"><div><h3>File Editor</h3><p id="editorSubtitle">Select a file to view or edit</p></div><span class="file-type">TXT</span></div><label>FILE NAME</label><input id="editorName" class="field" placeholder="example.txt" disabled /><label>FILE CONTENT</label><textarea id="editorContent" class="field editor" placeholder="Select a file or create a new one..." disabled></textarea><div class="editor-footer"><span id="editorInfo">No file selected</span><button class="primary small" id="saveFileBtn" disabled>Save Changes</button></div></article>
+        </div>
+      </section>
+
+      <section class="view" id="disk">
+        <div class="section-intro"><div><h2>Disk Allocation</h2><p>Visualize how files occupy disk blocks using three allocation techniques.</p></div><div class="select-wrap"><label for="allocationSelect">ALLOCATION METHOD</label><select id="allocationSelect"><option value="contiguous">Contiguous Allocation</option><option value="linked">Linked Allocation</option><option value="indexed">Indexed Allocation</option></select></div></div>
+        <article class="panel"><div class="panel-head"><div><h3>Disk Block Map</h3><p>50 blocks · 20 KB per block · 1000 KB total capacity</p></div><div class="map-legend"><span><i class="dot used"></i> Allocated</span><span><i class="dot free"></i> Free</span><span><i class="dot index"></i> Index block</span></div></div><div id="diskGrid" class="disk-grid"></div><div class="disk-axis"><span>Block 01</span><span>Block 50</span></div></article>
+        <div class="content-grid two"><article class="panel"><h3>Allocation Details</h3><div id="allocationDetails" class="details-list"></div></article><article class="panel"><h3>Method Explanation</h3><div id="methodExplanation" class="explanation"></div></article></div>
+      </section>
+
+      <section class="view" id="access">
+        <div class="section-intro"><div><h2>Process File Access</h2><p>Simulate multiple processes requesting shared files and resolve access conflicts.</p></div><span class="tag">SYNCHRONIZATION</span></div>
+        <div class="content-grid two">
+          <article class="panel"><div class="panel-head"><div><h3>Request File Access</h3><p>Use a shared lock to protect file operations.</p></div></div><label>PROCESS</label><select id="processSelect" class="field"><option>Process P1</option><option>Process P2</option><option>Process P3</option></select><label>FILE</label><select id="accessFileSelect" class="field"></select><label>OPERATION</label><select id="accessOperation" class="field"><option value="read">Read (Shared)</option><option value="write">Write (Exclusive)</option></select><button class="primary full" id="requestAccessBtn">Request Access</button><div class="notice">Readers may share a file. A writer needs exclusive access. Conflicting requests are placed in the waiting queue.</div></article>
+          <article class="panel"><div class="panel-head"><div><h3>Active Locks</h3><p>Current file ownership and access state</p></div><span class="tag">LOCK TABLE</span></div><div id="lockList" class="lock-list"><div class="empty">No active locks.</div></div></article>
+        </div>
+        <article class="panel"><div class="panel-head"><div><h3>Waiting Queue</h3><p>Requests waiting for a file lock</p></div><button class="secondary small" id="resolveQueueBtn">Resolve Next</button></div><div id="queueList" class="queue-list"><div class="empty">No waiting requests.</div></div></article>
+      </section>
+      <footer class="footer">CS313 · Operating System Concepts <span>Assignment 4 — File System Simulation</span></footer>
+    </main>
+  </div>
+
+  <dialog id="fileDialog" class="modal">
+    <form method="dialog" id="createForm">
+      <div class="modal-head"><div><span class="eyebrow">NEW DIRECTORY ITEM</span><h2>Create a file</h2></div><button class="close" value="cancel" aria-label="Close">×</button></div>
+      <label for="newName">FILE NAME</label><input id="newName" class="field" placeholder="notes.txt" required />
+      <label for="newContent">INITIAL CONTENT</label><textarea id="newContent" class="field" placeholder="Write something..." rows="4"></textarea>
+      <label for="newAllocation">ALLOCATION METHOD</label><select id="newAllocation" class="field"><option value="contiguous">Contiguous</option><option value="linked">Linked</option><option value="indexed">Indexed</option></select>
+      <div class="modal-actions"><button class="secondary" value="cancel">Cancel</button><button class="primary" id="createFileSubmit" value="default">Create File</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
